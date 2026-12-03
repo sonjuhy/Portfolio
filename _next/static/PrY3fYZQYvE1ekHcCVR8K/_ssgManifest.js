@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002F[page]","\u002Fportfolio-visionic-history","\u002Fportfolio-visionic-infra"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

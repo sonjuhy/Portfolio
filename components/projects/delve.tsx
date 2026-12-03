@@ -76,9 +76,6 @@ export default function Delve() {
                     borderRadius: "15px",
                     width: "100%",
                     aspectRatio: "16 / 10",
-                    backgroundColor: "#0d1424",
-                    padding: "0.75rem",
-                    boxSizing: "border-box",
                     display: "flex",
                     justifyContent: "center",
                     alignItems: "center",
@@ -87,15 +84,14 @@ export default function Delve() {
                 >
                   <img
                     alt="Delve Thumbnail"
-                    src={`${prefix}/image/delve.png`}
-                    width={481}
-                    height={486}
+                    src={`${prefix}/image/delve.svg`}
+                    width="100%"
+                    height="100%"
                     style={{
-                      objectFit: "contain",
-                      maxWidth: "100%",
-                      maxHeight: "100%",
-                      borderRadius: "12px",
-                      transform: hover ? "scale(1.08)" : "scale(1.0)",
+                      objectFit: "cover",
+                      width: "100%",
+                      height: "100%",
+                      transform: hover ? "scale(1.1)" : "scale(1.0)",
                       transition: "transform 0.3s ease",
                     }}
                   />

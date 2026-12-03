@@ -167,13 +167,13 @@ export default function DelveDetail() {
     <div className="w-full space-y-10">
       {/* 1. Compact Banner & Document Title */}
       <header className="space-y-4">
-        <div className="w-full overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800 bg-[#0d1424] flex items-center justify-center py-2">
+        <div className="w-full overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800 bg-[#E86A50] flex items-center justify-center">
           <img
-            src={`${prefix}/image/delve.png`}
+            src={`${prefix}/image/delve.svg`}
             alt="Delve On-device AI Agent Logo"
-            width={481}
-            height={486}
-            className="h-24 sm:h-32 w-auto object-contain"
+            width={1200}
+            height={750}
+            className="w-full h-28 sm:h-36 object-contain"
           />
         </div>
 

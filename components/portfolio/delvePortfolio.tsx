@@ -60,31 +60,24 @@ export default function DelvePortfolio() {
                     borderRadius: "15px",
                     display: "flex",
                     justifyContent: "center",
-                    alignItems: "center",
-                    aspectRatio: "16 / 10",
-                    backgroundColor: "#0d1424",
-                    padding: "0.75rem",
-                    boxSizing: "border-box",
+                    backgroundColor: "#E86A50",
                   }}
                 >
                   <img
                     alt="Delve Thumbnail"
-                    src={`${prefix}/image/delve.png`}
-                    width={481}
-                    height={486}
+                    src={`${prefix}/image/delve.svg`}
+                    width="100%"
+                    height="auto"
                     style={
                       smallMode
                         ? {
-                            borderRadius: "12px",
-                            objectFit: "contain",
-                            maxHeight: "100%",
-                            maxWidth: "100%",
+                            borderRadius: "15px",
+                            objectFit: "cover",
+                            width: "100%",
                           }
                         : {
-                            borderRadius: "12px",
-                            objectFit: "contain",
-                            maxHeight: "100%",
-                            maxWidth: "100%",
+                            borderRadius: "15px",
+                            objectFit: "cover",
                             transform: hover ? "scale(1.1)" : "scale(1.0)",
                             transition: "transform 0.3s ease",
                           }

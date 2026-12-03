@@ -60,7 +60,7 @@ export default function About({language}:props) {
                         src={`${prefix}/../profile.png`}
                         width={250}
                         height={250}
-                        className="rounded-full"
+                        className="rounded-full max-w-full h-auto"
                     />
                 </div>
             </div>

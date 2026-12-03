@@ -19,6 +19,7 @@ export default function CareerCard() {
       <div style={{ marginTop: "1.5rem" }}>
         <Timeline
           sx={{
+            ...(smallMode ? { px: 0 } : {}),
             [`& .${timelineItemClasses.root}:before`]: {
               flex: 0,
               padding: 0,
@@ -33,6 +34,11 @@ export default function CareerCard() {
             <TimelineContent
               fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
               fontWeight={"bolder"}
+              sx={{
+                pr: smallMode ? 0 : undefined,
+                wordBreak: "keep-all",
+                overflowWrap: "break-word",
+              }}
             >
               <Box marginBottom={"1.5rem"}>
                 {languageType ? (
@@ -128,6 +134,11 @@ export default function CareerCard() {
             <TimelineContent
               fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
               fontWeight={"bolder"}
+              sx={{
+                pr: smallMode ? 0 : undefined,
+                wordBreak: "keep-all",
+                overflowWrap: "break-word",
+              }}
             >
               <Box marginBottom={"1.5rem"}>
                 {languageType ? (
@@ -222,6 +233,11 @@ export default function CareerCard() {
             <TimelineContent
               fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
               fontWeight={"bolder"}
+              sx={{
+                pr: smallMode ? 0 : undefined,
+                wordBreak: "keep-all",
+                overflowWrap: "break-word",
+              }}
             >
               <Box marginBottom={"1.5rem"}>
                 {languageType ? (

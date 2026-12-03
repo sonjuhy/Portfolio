@@ -56,7 +56,7 @@ const MainComponent = () => {
         borderRadius: "25px",
       }}
     >
-      <div className="max-w-4xl mx-auto mt-16 antialiased">
+      <div className={smallMode ? "max-w-4xl mx-auto mt-2 antialiased" : "max-w-4xl mx-auto mt-16 antialiased"}>
         <div style={{ position: "relative", padding: "1rem" }}>
           <Stack
             direction={"row"}
@@ -99,7 +99,7 @@ const MainComponent = () => {
       </div>
       {smallMode && (
         <Paper
-          sx={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 5 }}
+          sx={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 1000 }}
           elevation={3}
         >
           <BottomNavigation showLabels value={page} onChange={handleChange}>

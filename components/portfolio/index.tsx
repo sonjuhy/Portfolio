@@ -15,11 +15,12 @@ const MainComponent = () => {
   return (
     <div>
       <div
-        style={
-          smallMode
-            ? { width: "100%", paddingLeft: "2rem", paddingRight: "2rem" }
-            : { width: "100%", paddingLeft: "1rem", paddingRight: "1rem" }
-        }
+        style={{
+          width: "100%",
+          paddingLeft: "1rem",
+          paddingRight: "1rem",
+          boxSizing: "border-box",
+        }}
       >
         <div style={{ paddingTop: smallMode ? "1.5rem" : "2rem", paddingBottom: smallMode ? "1.5rem" : "2rem" }}>
           {language && (
@@ -60,7 +61,7 @@ const MainComponent = () => {
           style={{ transition: "width 0.5s, height 0.5s" }}
         >
           {smallMode ? (
-            <div style={{ marginBottom: "4rem" }}>
+            <div style={{ marginBottom: "1rem" }}>
               <DefaultPortfolio />
               <MyHomeSequencePortfolio />
               <MyHomeVer1Portfolio />
@@ -69,15 +70,23 @@ const MainComponent = () => {
               <VisionicStudioInfraPortfolio />
             </div>
           ) : (
-            <Grid container>
-              <Grid item xs={12} sm={12} md={6} lg={6}>
+            <Grid container alignItems="stretch">
+              <Grid item xs={12} md={6}>
                 <DefaultPortfolio />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <MyHomeSequencePortfolio />
+              </Grid>
+              <Grid item xs={12} md={6}>
                 <MyHomeVer1Portfolio />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <MyHomeVer2Portfolio />
+              </Grid>
+              <Grid item xs={12} md={6}>
                 <VisionicNetHistoryPortfolio />
               </Grid>
-              <Grid item xs={12} sm={12} md={6} lg={6}>
-                <MyHomeSequencePortfolio />
-                <MyHomeVer2Portfolio />
+              <Grid item xs={12} md={6}>
                 <VisionicStudioInfraPortfolio />
               </Grid>
             </Grid>

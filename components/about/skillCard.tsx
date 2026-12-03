@@ -18,7 +18,7 @@ export default function SkillCard() {
     setValue(newValue);
   };
   return (
-    <div style={{ maxWidth: "90vw" }}>
+    <div style={{ width: "100%", maxWidth: "100%", overflowX: "hidden" }}>
       <TabContext value={value}>
         <Stack
           direction={smallMode ? "row" : "column"}
@@ -26,8 +26,25 @@ export default function SkillCard() {
         >
           <TabList
             onChange={handleChange}
-            centered
+            centered={!smallMode}
             orientation={smallMode ? "vertical" : "horizontal"}
+            sx={
+              smallMode
+                ? {
+                    flexShrink: 0,
+                    minWidth: "96px",
+                    maxWidth: "120px",
+                    "& .MuiTab-root": {
+                      minWidth: "96px",
+                      px: 1,
+                      py: 1,
+                      fontSize: "0.75rem",
+                      alignItems: "flex-start",
+                      textAlign: "left",
+                    },
+                  }
+                : undefined
+            }
           >
             <Tab
               label={languageType ? "사용 가능" : "Available"}
@@ -45,8 +62,19 @@ export default function SkillCard() {
             <Tab label={languageType ? "개발환경" : "ide"} value={"ide"} />
           </TabList>
 
-          <div id="tabPanelContainer">
-            <TabPanel value="Available">
+          <div id="tabPanelContainer" style={{ flex: 1, minWidth: 0 }}>
+            <TabPanel
+              value="Available"
+              sx={
+                smallMode
+                  ? {
+                      p: "0.75rem 0.5rem 0.75rem 1rem",
+                      wordBreak: "keep-all",
+                      overflowWrap: "break-word",
+                    }
+                  : undefined
+              }
+            >
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -110,7 +138,18 @@ export default function SkillCard() {
                 </Grid>
               </motion.div>
             </TabPanel>
-            <TabPanel value="Experienced">
+            <TabPanel
+              value="Experienced"
+              sx={
+                smallMode
+                  ? {
+                      p: "0.75rem 0.5rem 0.75rem 1rem",
+                      wordBreak: "keep-all",
+                      overflowWrap: "break-word",
+                    }
+                  : undefined
+              }
+            >
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -194,7 +233,18 @@ export default function SkillCard() {
                 </Grid>
               </motion.div>
             </TabPanel>
-            <TabPanel value="Document reference">
+            <TabPanel
+              value="Document reference"
+              sx={
+                smallMode
+                  ? {
+                      p: "0.75rem 0.5rem 0.75rem 1rem",
+                      wordBreak: "keep-all",
+                      overflowWrap: "break-word",
+                    }
+                  : undefined
+              }
+            >
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -233,7 +283,18 @@ export default function SkillCard() {
                 </Grid>
               </motion.div>
             </TabPanel>
-            <TabPanel value="ide">
+            <TabPanel
+              value="ide"
+              sx={
+                smallMode
+                  ? {
+                      p: "0.75rem 0.5rem 0.75rem 1rem",
+                      wordBreak: "keep-all",
+                      overflowWrap: "break-word",
+                    }
+                  : undefined
+              }
+            >
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}

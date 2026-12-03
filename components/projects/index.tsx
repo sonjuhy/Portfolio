@@ -28,11 +28,12 @@ export default function Projects() {
   return (
     <div>
       <div
-        style={
-          smallMode
-            ? { width: "100%", paddingLeft: "2rem", paddingRight: "2rem" }
-            : { width: "100%", paddingLeft: "2rem", paddingRight: "2rem" }
-        }
+        style={{
+          width: "100%",
+          paddingLeft: smallMode ? "1rem" : "2rem",
+          paddingRight: smallMode ? "1rem" : "2rem",
+          boxSizing: "border-box",
+        }}
       >
         {language && (
           <div>
@@ -66,7 +67,7 @@ export default function Projects() {
       <br />
       <Divider variant="middle" />
       {smallMode ? (
-        <Box>
+        <Box sx={{ px: "0.5rem" }}>
           <AIStudy />
           <VLMStudy />
           <MyHomeVer1 />
@@ -77,17 +78,29 @@ export default function Projects() {
           <Study />
         </Box>
       ) : (
-        <Grid container>
-          <Grid item xs={12} sm={12} md={6} lg={6}>
+        <Grid container alignItems="stretch">
+          <Grid item xs={12} md={6}>
             <AIStudy />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <VLMStudy />
+          </Grid>
+          <Grid item xs={12} md={6}>
             <MyHomeVer1 />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <MyHomeVer2 />
+          </Grid>
+          <Grid item xs={12} md={6}>
             <Gagesajang />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <OctopUs />
+          </Grid>
+          <Grid item xs={12} md={6}>
             <Detective />
           </Grid>
-          <Grid item xs={12} sm={12} md={6} lg={6}>
-            <VLMStudy />
-            <MyHomeVer2 />
-            <OctopUs />
+          <Grid item xs={12} md={6}>
             <Study />
           </Grid>
         </Grid>

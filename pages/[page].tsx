@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import { GetStaticPaths, GetStaticProps } from "next";
 import PortfolioContext from "@/context/context";
 
@@ -85,7 +87,7 @@ const DynamicPage = ({ result, page, recordMap }: any) => {
           >
             <Typography>SonJuHy</Typography>
           </Link>
-          <Stack direction={"row"}>
+          <Stack direction={"row"} alignItems="center">
             <Link
               href={`${prefix}/`}
               className={
@@ -102,16 +104,16 @@ const DynamicPage = ({ result, page, recordMap }: any) => {
               className={
                 "font-medium tracking-wider transition-colors dark:text-white hover:text-sky-500 uppercase "
               }
-              style={{ marginRight: "1rem" }}
+              style={{ padding: 0 }}
             >
               <Typography>{language ? "한" : "ENG"}</Typography>
             </Button>
           </Stack>
         </div>
       </div>
-      <div className="flex flex-wrap dark:bg-[#2f3437]">
-        <div className="max-w-4xl mx-auto mt-16 antialiased dark:text-white">
-          <div className="container px-4 mx-auto">
+      <div className="w-full overflow-x-hidden dark:bg-[#2f3437]">
+        <div className="w-full max-w-4xl mx-auto mt-6 md:mt-16 antialiased dark:text-white">
+          <div className="w-full px-4 mx-auto">
             <div className="lg:space-x-5 lg:flex lg:flex-row item-center lg:-mx-4 flex flex-col-reverse text-center lg:text-left">
               <div className="lg:px-4 lg:mt-12 ">
                 {language && (
@@ -247,7 +249,7 @@ const DynamicPage = ({ result, page, recordMap }: any) => {
               </MuiButton>
             </Box>
             {recordMap && recordMap.block && Object.keys(recordMap.block).length > 0 ? (
-              <div className={darkMode ? "dark-mode" : ""}>
+              <div className={`notion-responsive-wrapper w-full overflow-x-hidden ${darkMode ? "dark-mode" : ""}`}>
                 <ErrorBoundary
                   fallback={
                     <Box sx={{ textAlign: "center", py: 10 }}>
@@ -357,7 +359,23 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
   const result = page === "portfolioPage" ? true : false;
   let recordMap: any = null;
   if (!result) {
-    recordMap = await notion.getPage(pageNum);
+    try {
+      recordMap = await notion.getPage(pageNum);
+    } catch (error) {
+      console.warn(
+        `Notion API fetch failed for ${pageNum}, falling back to local cache:`,
+        error
+      );
+      const cachePath = path.join(
+        process.cwd(),
+        "data",
+        "notion-cache",
+        `${pageNum}.json`
+      );
+      if (fs.existsSync(cachePath)) {
+        recordMap = JSON.parse(fs.readFileSync(cachePath, "utf-8"));
+      }
+    }
 
     // Notion block 데이터 중 id가 없어 react-notion-x에서 TypeError(replace)가 발생하는 문제 보정
     // 더불어, recordMap.block[key].value에 { value, role } 형태의 이중 구조가 감싸져서 전달되는 현상 보정 (type 에러 원인)

@@ -69,8 +69,7 @@ export default function Home({ toggleDarkMode }: IndexPageProps) {
   useEffect(() => {
     const handleResize = () => {
       // 컨테이너의 너비를 감지하여 글자 크기 동적 조절
-      const containerWidth =
-        document.getElementById("main_container")?.offsetWidth;
+      const containerWidth = window.innerWidth;
 
       // 예시: 너비가 200px 이하일 때 글자 크기를 14로, 그 외에는 16으로 설정
       if (containerWidth && containerWidth <= 1024) {
@@ -115,7 +114,7 @@ export default function Home({ toggleDarkMode }: IndexPageProps) {
             <LeftComponent style={{ width: "100%", display: "flex", justifyContent: "center" }}>
               <MainAside toggleDarkMode={toggleDarkMode} />
             </LeftComponent>
-            <RightComponent style={{ width: "100%", minWidth: "100%", padding: "1rem", boxSizing: "border-box" }}>
+            <RightComponent style={{ width: "100%", minWidth: "100%", padding: "1rem 1rem 5rem 1rem", boxSizing: "border-box" }}>
               <Main />
             </RightComponent>
           </div>
@@ -124,7 +123,7 @@ export default function Home({ toggleDarkMode }: IndexPageProps) {
             <div>
               <MainAside toggleDarkMode={toggleDarkMode} />
             </div>
-            <RightComponent style={{ minWidth: "55vw" }}>
+            <RightComponent style={{ minWidth: "55vw", boxSizing: "border-box" }}>
               <Main />
             </RightComponent>
           </MainContainer>

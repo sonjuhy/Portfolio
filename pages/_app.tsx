@@ -23,7 +23,8 @@ import { changeDarkMode } from "@/context/redux/feature/pageSize/pageSlice";
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: "100",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const ColorModeContext = createContext({ toggleColorMode: () => {} });

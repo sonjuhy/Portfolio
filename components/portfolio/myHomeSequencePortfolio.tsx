@@ -17,7 +17,7 @@ export default function Portfolio() {
   return (
     <div
       style={{
-        padding: "2rem",
+        padding: smallMode ? "1rem 0.5rem" : "2rem",
         display: "flex",
         justifyContent: "center",
       }}
@@ -29,11 +29,17 @@ export default function Portfolio() {
         onMouseOut={() => {
           setHover(false);
         }}
-        style={smallMode
-          ? { height: "auto", width: "100%" }
-          : { height: "25vh", width: "20vw" }}
+        style={{
+          height: "auto",
+          width: "100%",
+          maxWidth: smallMode ? "100%" : "300px",
+        }}
       >
-        <Link href={`${prefix}/portfolio-sequence`} target="_blank">
+        <Link
+          href={`${prefix}/portfolio-sequence`}
+          target="_blank"
+          style={{ display: "block", width: "100%" }}
+        >
           <Tooltip
             title={smallMode ? "" : language ? `${textHan}` : `${textEng}`}
             arrow
@@ -49,11 +55,7 @@ export default function Portfolio() {
               }}
             >
               <Box
-                sx={
-                  smallMode
-                    ? { height: "100%", width: "100%" }
-                    : { height: "100%", width: "16vw" }
-                }
+                sx={{ height: "100%", width: "100%", minWidth: 0 }}
               >
                 <div
                   style={{
@@ -84,7 +86,7 @@ export default function Portfolio() {
                     }
                   />
                 </div>
-                <Box sx={{ margin: "1rem" }}>
+                <Box sx={{ margin: "1rem", minWidth: 0 }}>
                   {language ? (
                     <div>
                       <Typography fontWeight={"bold"}>

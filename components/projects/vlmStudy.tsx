@@ -28,7 +28,13 @@ export default function VLMStudy() {
   const { prefix } = useContext(PortfolioContext);
 
   return (
-    <div style={{ padding: "2rem" }}>
+    <div
+      style={{
+        padding: smallMode ? "0.75rem 0.5rem" : "2rem",
+        height: "100%",
+        boxSizing: "border-box",
+      }}
+    >
       <div
         onMouseOver={() => {
           setHover(true);
@@ -36,9 +42,13 @@ export default function VLMStudy() {
         onMouseOut={() => {
           setHover(false);
         }}
-        style={{ height: "45vh" }}
+        style={{ height: "100%" }}
       >
-        <Link href="https://github.com/sonjuhy/VLMStudy" target="_blank">
+        <Link
+          href="https://github.com/sonjuhy/VLMStudy"
+          target="_blank"
+          style={{ display: "block", height: "100%" }}
+        >
           <Tooltip
             title={smallMode ? "" : language ? `${textHan}` : `${textEng}`}
             arrow
@@ -48,24 +58,31 @@ export default function VLMStudy() {
               elevation={3}
               style={{
                 display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
+                flexDirection: "column",
                 cursor: "pointer",
                 borderRadius: "15px",
                 height: "100%",
+                overflow: "hidden",
               }}
             >
               <Box
-                sx={{ marginTop: "1rem", marginBottom: "1rem", height: "100%", width: "100%" }}
+                sx={{
+                  width: "100%",
+                  display: "flex",
+                  flexDirection: "column",
+                  height: "100%",
+                }}
               >
                 <div
                   style={{
                     overflow: "hidden",
                     borderRadius: "15px",
                     width: "100%",
-                    height: "23vh",
+                    aspectRatio: "16 / 10",
                     display: "flex",
                     justifyContent: "center",
+                    alignItems: "center",
+                    flexShrink: 0,
                   }}
                 >
                   <img
@@ -75,13 +92,17 @@ export default function VLMStudy() {
                     height="100%"
                     style={{
                       objectFit: "cover",
-                      scale: hover ? "1.1" : "1.0",
-                      transition: "0.3s",
+                      width: "100%",
+                      height: "100%",
+                      transform: hover ? "scale(1.1)" : "scale(1.0)",
+                      transition: "transform 0.3s ease",
                     }}
                   />
                 </div>
                 <Box sx={{ margin: "1rem" }}>
-                  <Typography>Personal ▪ 2024.03 ~ Present</Typography>
+                  <Typography fontSize={smallMode ? 12 : undefined}>
+                    Personal ▪ 2024.03 ~ Present
+                  </Typography>
                   <Typography
                     fontSize={fontSize}
                     fontWeight={"bold"}

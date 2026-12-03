@@ -10,8 +10,11 @@ const useWindowSize = () => {
     if (typeof window !== "undefined") {
       const handleResize = () => {
         setWindowSize({
-          width: window.innerWidth*0.6,
-          height: window.innerHeight*0.6
+          width:
+            window.innerWidth <= 768
+              ? Math.max(window.innerWidth - 32, 280)
+              : window.innerWidth * 0.6,
+          height: window.innerHeight * 0.6
         });
       };
 

@@ -3,7 +3,63 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light only;
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+.notion-responsive-wrapper .notion-app {
+  min-height: auto;
+}
+
+.notion-responsive-wrapper .notion-page {
+  width: 100% !important;
+  max-width: 100%;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.notion-responsive-wrapper .notion-asset-wrapper img {
+  max-width: 100%;
+  height: auto;
+}
+
+.notion-responsive-wrapper .notion-code,
+.notion-responsive-wrapper .notion-simple-table,
+.notion-responsive-wrapper .notion-table {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .notion-responsive-wrapper .notion-row {
+    flex-direction: column;
+  }
+
+  .notion-responsive-wrapper .notion-column {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .notion-responsive-wrapper .notion-spacer {
+    display: none;
+  }
+
+  .notion-responsive-wrapper .notion-title {
+    font-size: 1.75rem;
+    overflow-wrap: break-word;
+  }
+
+  .notion-responsive-wrapper .notion-h1,
+  .notion-responsive-wrapper .notion-h2,
+  .notion-responsive-wrapper .notion-h3 {
+    overflow-wrap: break-word;
+  }
 }
 
 /* :root {

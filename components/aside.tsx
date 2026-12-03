@@ -12,7 +12,7 @@ import {
   Avatar,
   Collapse,
 } from "@mui/material";
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 
 import { useAppDispatch, useAppSelector } from "@/context/redux/hooks";
 import { changeLanguageMode } from "@/context/redux/feature/languageType/languageSlice";
@@ -35,6 +35,9 @@ const MainAside = ({ toggleDarkMode }: AsideProps) => {
   const languageType = useAppSelector((state) => state.language.type);
 
   const [listOpen, setListOpen] = useState(smallMode ? false : true);
+  useEffect(() => {
+    setListOpen(!smallMode);
+  }, [smallMode]);
   const moveToUrl = (url: string) => {
     window.open(url);
   };
@@ -48,7 +51,14 @@ const MainAside = ({ toggleDarkMode }: AsideProps) => {
   };
 
   return (
-    <div style={{ padding: "1rem", marginTop: "3.9rem" }}>
+    <div
+      style={{
+        padding: "1rem",
+        marginTop: smallMode ? "0.5rem" : "3.9rem",
+        width: smallMode ? "100%" : "auto",
+        boxSizing: "border-box",
+      }}
+    >
       <AnimatePresence mode="wait">
         <motion.div
           key={smallMode ? "small" : "large"}
@@ -63,6 +73,7 @@ const MainAside = ({ toggleDarkMode }: AsideProps) => {
           >
             <Stack
               direction={!smallMode ? "column" : "row"}
+              alignItems={smallMode ? "center" : "stretch"}
               style={{
                 padding: "0.5rem",
                 textAlign: smallMode ? "left" : "center",
@@ -71,8 +82,9 @@ const MainAside = ({ toggleDarkMode }: AsideProps) => {
               <div
                 style={{
                   backgroundColor: darkMode ? "#121212" : "#f4f5ff",
-                  margin: "1rem",
+                  margin: smallMode ? "0.5rem" : "1rem",
                   borderRadius: "25px",
+                  flexShrink: 0,
                 }}
               >
                 <img
@@ -89,7 +101,7 @@ const MainAside = ({ toggleDarkMode }: AsideProps) => {
                 />
               </div>
 
-              <div style={{ padding: "0.5rem" }}>
+              <div style={{ padding: "0.5rem", minWidth: 0, flex: smallMode ? 1 : undefined }}>
                 {smallMode ? (
                   <div>
                     <Typography
@@ -166,7 +178,7 @@ const MainAside = ({ toggleDarkMode }: AsideProps) => {
               <List
                 sx={{
                   width: "100%",
-                  maxWidth: 360,
+                  maxWidth: smallMode ? "100%" : 360,
                   bgcolor: darkMode ? "#252525" : "#fff",
                 }}
               >
@@ -200,6 +212,7 @@ const MainAside = ({ toggleDarkMode }: AsideProps) => {
                   <ListItemText
                     primary="E-MAIL"
                     secondary="sonjuhy@gmail.com"
+                    secondaryTypographyProps={{ sx: { wordBreak: "break-word" } }}
                   />
                 </ListItem>
                 <ListItem

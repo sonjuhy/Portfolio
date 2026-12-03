@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="agent-concierge icon">
+  <rect width="1200" height="750" fill="#1F2A44" />
+  <circle cx="600" cy="360" r="245" fill="none" stroke="#2D3D63" stroke-width="2" />
+  <circle cx="600" cy="360" r="190" fill="#253352" />
+  <!-- Speech bubble silhouette in crisp off-white -->
+  <path
+    d="M448 228 H752 C787.346 228 816 256.654 816 292 V420 C816 455.346 787.346 484 752 484 H568 L488 544 V484 H448 C412.654 484 384 455.346 384 420 V292 C384 256.654 412.654 228 448 228 Z"
+    fill="#F8FAFC"
+  />
+  <!-- Concierge desk bell in warm gold -->
+  <rect x="590" y="284" width="20" height="22" rx="6" fill="#F2B84B" />
+  <rect x="576" y="276" width="48" height="14" rx="7" fill="#F2B84B" />
+  <path
+    d="M500 398 C500 342.772 544.772 298 600 298 C655.228 298 700 342.772 700 398 V406 H500 V398 Z"
+    fill="#F2B84B"
+  />
+  <path
+    d="M532 372 C538 340 562 320 592 316"
+    fill="none"
+    stroke="#F8FAFC"
+    stroke-width="10"
+    stroke-linecap="round"
+    opacity="0.65"
+  />
+  <rect x="480" y="414" width="240" height="22" rx="11" fill="#1F2A44" />
+  <rect x="492" y="418" width="216" height="14" rx="7" fill="#F2B84B" />
+</svg>

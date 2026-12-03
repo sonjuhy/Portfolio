@@ -11,13 +11,9 @@ const MainContainer = styled.div`
   -webkit-box-orient: vertical;
   overflow: hidden;
 `;
-const textHan = `시각적 정보와 자연어를 결합한 Vision Language Model(VLM)에 대해 
-심도있게 연구하고 실습하는 저장소입니다. 컴퓨터 비전과 NLP의 결합을 통한
-차세대 AI 모델의 아키텍처와 활용 방안을 모색합니다.`;
+const textHan = `PyTorch로 ViT-Base/16(ImageNet-1K 2-GPU DDP, DeiT 레시피), 4채널 RGB-D Depth Encoder, Projector-LLM 멀티모달 파이프라인을 처음부터 직접 구현·학습하는 Vision Language Model 연구 저장소입니다.`;
 
-const textEng = `A repository for in-depth research and practice on Vision Language Models (VLM),
-which combine visual information and natural language. We explore the architecture and
-applications of next-generation AI models through the intersection of CV and NLP.`;
+const textEng = `Research repository implementing Vision Transformers and VLMs from scratch in PyTorch: ViT-Base/16 with 2-GPU DDP (DeiT recipe), 4-channel RGB-D Depth Encoder, and Projector-LLM multimodal pipelines.`;
 
 export default function VLMStudy() {
   const [hover, setHover] = useState(false);

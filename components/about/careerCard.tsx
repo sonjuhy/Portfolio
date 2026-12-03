@@ -47,13 +47,72 @@ export default function CareerCard() {
                       style={{ fontWeight: "bolder", marginBottom: "0.5rem" }}
                       fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
                     >
+                      {"망고슬래브 AI 개발팀 입사"}
+                    </Typography>
+                    <Typography
+                      style={{ marginBottom: "0.5rem" }}
+                      fontSize={smallMode ? fontSize * 0.7 : fontSize * 0.4}
+                    >
+                      {"2026.10 ~ "}
+                    </Typography>
+                    <Typography
+                      fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                    >
+                      {"⦁ AI 모델 연구 및 개발."}
+                    </Typography>
+                  </>
+                ) : (
+                  <>
+                    <Typography
+                      style={{ fontWeight: "bolder", marginBottom: "0.5rem" }}
+                      fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                    >
+                      {"Joined Mangoslab AI Development Team"}
+                    </Typography>
+                    <Typography
+                      style={{ marginBottom: "0.5rem" }}
+                      fontSize={smallMode ? fontSize * 0.7 : fontSize * 0.4}
+                    >
+                      {"2026.10 ~ "}
+                    </Typography>
+                    <Typography
+                      fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                    >
+                      {"⦁ AI model research and development."}
+                    </Typography>
+                  </>
+                )}
+              </Box>
+            </TimelineContent>
+          </TimelineItem>
+          <TimelineItem>
+            <TimelineSeparator>
+              <TimelineDot color="primary" />
+              <TimelineConnector />
+            </TimelineSeparator>
+            <TimelineContent
+              fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+              fontWeight={"bolder"}
+              sx={{
+                pr: smallMode ? 0 : undefined,
+                wordBreak: "keep-all",
+                overflowWrap: "break-word",
+              }}
+            >
+              <Box marginBottom={"1.5rem"}>
+                {languageType ? (
+                  <>
+                    <Typography
+                      style={{ fontWeight: "bolder", marginBottom: "0.5rem" }}
+                      fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                    >
                       {"에딘트 AI 개발팀 입사"}
                     </Typography>
                     <Typography
                       style={{ marginBottom: "0.5rem" }}
                       fontSize={smallMode ? fontSize * 0.7 : fontSize * 0.4}
                     >
-                      {"2024.07 ~ "}
+                      {"2024.07 ~ 2026.06"}
                     </Typography>
                     <Typography
                       style={{ marginBottom: "0.3rem" }}
@@ -85,13 +144,13 @@ export default function CareerCard() {
                       style={{ fontWeight: "bolder", marginBottom: "0.5rem" }}
                       fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
                     >
-                      {"Joining the Edient AI Development Team."}
+                      {"EDINT AI Development Team"}
                     </Typography>
                     <Typography
                       style={{ marginBottom: "0.5rem" }}
                       fontSize={smallMode ? fontSize * 0.7 : fontSize * 0.4}
                     >
-                      {"2024.07 ~ "}
+                      {"2024.07 ~ 2026.06"}
                     </Typography>
                     <Typography
                       style={{ marginBottom: "0.3rem" }}

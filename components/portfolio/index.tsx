@@ -3,6 +3,8 @@ import { Divider, Grid, Typography } from "@mui/material";
 import React from "react";
 
 import DefaultPortfolio from "./defaultPortfolio";
+import AgentConciergePortfolio from "./agentConciergePortfolio";
+import DelvePortfolio from "./delvePortfolio";
 import MyHomeSequencePortfolio from "./myHomeSequencePortfolio";
 import MyHomeVer1Portfolio from "./myHomeVer1Portfolio";
 import MyHomeVer2Portfolio from "./myHomeVer2Portfolio";
@@ -63,16 +65,30 @@ const MainComponent = () => {
           {smallMode ? (
             <div style={{ marginBottom: "1rem" }}>
               <DefaultPortfolio />
+              <AgentConciergePortfolio />
+              <DelvePortfolio />
+              <VisionicNetHistoryPortfolio />
+              <VisionicStudioInfraPortfolio />
               <MyHomeSequencePortfolio />
               <MyHomeVer1Portfolio />
               <MyHomeVer2Portfolio />
-              <VisionicNetHistoryPortfolio />
-              <VisionicStudioInfraPortfolio />
             </div>
           ) : (
             <Grid container alignItems="stretch">
               <Grid item xs={12} md={6}>
                 <DefaultPortfolio />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <AgentConciergePortfolio />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <DelvePortfolio />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <VisionicNetHistoryPortfolio />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <VisionicStudioInfraPortfolio />
               </Grid>
               <Grid item xs={12} md={6}>
                 <MyHomeSequencePortfolio />
@@ -82,12 +98,6 @@ const MainComponent = () => {
               </Grid>
               <Grid item xs={12} md={6}>
                 <MyHomeVer2Portfolio />
-              </Grid>
-              <Grid item xs={12} md={6}>
-                <VisionicNetHistoryPortfolio />
-              </Grid>
-              <Grid item xs={12} md={6}>
-                <VisionicStudioInfraPortfolio />
               </Grid>
             </Grid>
           )}

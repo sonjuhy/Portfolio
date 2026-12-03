@@ -3,6 +3,8 @@ import React from "react";
 import PortfolioContext from "../../context/context";
 import { useContext } from "react";
 
+import AgentConcierge from "./agentConcierge";
+import Delve from "./delve";
 import MyHomeVer1 from "./myhomeVer1";
 import MyHomeVer2 from "./myhomeVer2";
 import OctopUs from "./octopUs";
@@ -45,7 +47,7 @@ export default function Projects() {
               제가 개발한 프로젝트를 소개하는 페이지 입니다.
             </Typography>
             <Typography fontSize={smallMode ? 13 : 16}>
-              ▪ 프로젝트를 클릭시, 해당 프로젝트의 깃허브로 이동합니다.
+              ▪ 프로젝트를 클릭시, 해당 프로젝트의 깃허브 또는 상세 문서로 이동합니다.
             </Typography>
           </div>
         )}
@@ -59,7 +61,7 @@ export default function Projects() {
               This page is introduced to you about my projects.
             </Typography>
             <Typography fontSize={smallMode ? 13 : 16}>
-              ▪ Click on each project to navigate to its GitHub repository.
+              ▪ Click on each project to open its GitHub repository or detail page.
             </Typography>
           </div>
         )}
@@ -68,10 +70,12 @@ export default function Projects() {
       <Divider variant="middle" />
       {smallMode ? (
         <Box sx={{ px: "0.5rem" }}>
+          <AgentConcierge />
+          <Delve />
           <AIStudy />
           <VLMStudy />
-          <MyHomeVer1 />
           <MyHomeVer2 />
+          <MyHomeVer1 />
           <Gagesajang />
           <OctopUs />
           <Detective />
@@ -80,16 +84,22 @@ export default function Projects() {
       ) : (
         <Grid container alignItems="stretch">
           <Grid item xs={12} md={6}>
+            <AgentConcierge />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <Delve />
+          </Grid>
+          <Grid item xs={12} md={6}>
             <AIStudy />
           </Grid>
           <Grid item xs={12} md={6}>
             <VLMStudy />
           </Grid>
           <Grid item xs={12} md={6}>
-            <MyHomeVer1 />
+            <MyHomeVer2 />
           </Grid>
           <Grid item xs={12} md={6}>
-            <MyHomeVer2 />
+            <MyHomeVer1 />
           </Grid>
           <Grid item xs={12} md={6}>
             <Gagesajang />

@@ -92,22 +92,27 @@ export default function SkillCard() {
                       <Typography
                         fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
                       >
-                        ⦁ Ubuntu
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ SQLAlchemy
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
                         ⦁ PyTorch
                       </Typography>
                       <Typography
                         fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
                       >
                         ⦁ YOLO V11
+                      </Typography>
+                      <Typography
+                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                      >
+                        ⦁ ONNX / TFLite
+                      </Typography>
+                      <Typography
+                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                      >
+                        ⦁ LLM Agent / RAG
+                      </Typography>
+                      <Typography
+                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                      >
+                        ⦁ Kotlin
                       </Typography>
                     </Box>
                   </Grid>
@@ -116,7 +121,7 @@ export default function SkillCard() {
                       <Typography
                         fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
                       >
-                        ⦁ Fast-API
+                        ⦁ FastAPI
                       </Typography>
                       <Typography
                         fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
@@ -127,6 +132,16 @@ export default function SkillCard() {
                         fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
                       >
                         ⦁ MySQL
+                      </Typography>
+                      <Typography
+                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                      >
+                        ⦁ SQLAlchemy
+                      </Typography>
+                      <Typography
+                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                      >
+                        ⦁ Ubuntu
                       </Typography>
                       <Typography
                         fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
@@ -172,7 +187,27 @@ export default function SkillCard() {
                       <Typography
                         fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
                       >
+                        ⦁ Spring Security
+                      </Typography>
+                      <Typography
+                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                      >
+                        ⦁ Spring Cloud GateWay
+                      </Typography>
+                      <Typography
+                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                      >
+                        ⦁ Django
+                      </Typography>
+                      <Typography
+                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                      >
                         ⦁ Kafka
+                      </Typography>
+                      <Typography
+                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                      >
+                        ⦁ Redis
                       </Typography>
                       <Typography
                         fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
@@ -184,16 +219,6 @@ export default function SkillCard() {
                       >
                         ⦁ Jenkins
                       </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ MongoDB
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ OpenVINO
-                      </Typography>
                     </Box>
                   </Grid>
                   <Grid item xs={12} sm={12} md={6} lg={6}>
@@ -201,17 +226,27 @@ export default function SkillCard() {
                       <Typography
                         fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
                       >
-                        ⦁ Socket I/O
+                        ⦁ Jetpack Compose
                       </Typography>
                       <Typography
                         fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
                       >
-                        ⦁ Spring Cloud GateWay
+                        ⦁ LiteRT-LM
                       </Typography>
                       <Typography
                         fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
                       >
-                        ⦁ Spring Security
+                        ⦁ OnnxRuntime
+                      </Typography>
+                      <Typography
+                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                      >
+                        ⦁ OpenVINO
+                      </Typography>
+                      <Typography
+                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                      >
+                        ⦁ TypeScript
                       </Typography>
                       <Typography
                         fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
@@ -226,7 +261,12 @@ export default function SkillCard() {
                       <Typography
                         fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
                       >
-                        ⦁ OnnxRuntime
+                        ⦁ MongoDB
+                      </Typography>
+                      <Typography
+                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                      >
+                        ⦁ Socket I/O
                       </Typography>
                     </Box>
                   </Grid>

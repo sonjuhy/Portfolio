@@ -12,18 +12,9 @@ const MainContainer = styled.div`
   overflow: hidden;
 `;
 
-const textHan = `기존 MyHome Project를 리팩토링 및 추가 하는
-프로젝트입니다. IoT 서비스, 클라우드, 날씨 정보 제공,
-공지사항 등 기능을 모바일(안드로이드)에서 뿐만 아니라
-웹에서도 사용 할 수 있도록 하는 프로젝트입니다. 백엔드
-개편으로 보안과 성능 또한 향상시켰습니다.`;
+const textHan = `IoT·클라우드·날씨·공지사항을 제공하는 개인 홈 플랫폼입니다. 2026년 11월 Spring Boot·Django·Android·Next.js 4개 저장소를 통합 리팩토링해 시크릿 제거, Kafka→SSE 실시간 전등 동기화 복구, 자동 테스트 299개(계약 불일치 0건)를 달성했습니다.`;
 
-const textEng = ` A project to refactoring and add an existing MyHome
-Project. It is a project to make functions such as IoT
-services, cloud, weather information provision, and
-announcements available not only on mobile(Android)
-but also on the web. The backend revamp also improves
-security and performance.`;
+const textEng = `Personal smart-home platform refactored in Nov 2026 across Spring Boot, Django, Android, and Next.js: rotated hardcoded secrets, restored Kafka-to-SSE real-time sync, and verified 299 automated tests with zero API contract mismatches.`;
 
 export default function Projects() {
   const [hover, setHover] = useState(false);
@@ -111,7 +102,7 @@ export default function Projects() {
                   }}
                 >
                   <Typography fontSize={smallMode ? 12 : undefined}>
-                    Personal ▪ 2023.01 ~ 2023.10
+                    Personal ▪ 2023.01 ~ 2026.11
                   </Typography>
                   <Typography
                     fontSize={fontSize * 0.8}

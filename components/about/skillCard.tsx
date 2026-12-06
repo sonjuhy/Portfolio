@@ -1,22 +1,163 @@
 import { useAppSelector } from "@/context/redux/hooks";
-
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
-import { Box, Grid, Stack, Tab, Typography, createTheme } from "@mui/material";
+import { Box, Divider, Grid, Stack, Tab, Typography } from "@mui/material";
 import { motion } from "framer-motion";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
+
+interface SkillCategory {
+  titleKo: string;
+  titleEn: string;
+  items: string[];
+}
+
+interface SkillTabConfig {
+  value: string;
+  labelKo: string;
+  labelEn: string;
+  wrapped?: boolean;
+  categories: SkillCategory[];
+}
+
+const SKILL_TABS: SkillTabConfig[] = [
+  {
+    value: "Available",
+    labelKo: "사용 가능",
+    labelEn: "Available",
+    categories: [
+      {
+        titleKo: "AI / ML",
+        titleEn: "AI / ML",
+        items: ["Python", "PyTorch", "YOLO V11", "ONNX / TFLite", "LLM Agent / RAG"],
+      },
+      {
+        titleKo: "백엔드 & DB",
+        titleEn: "Backend & DB",
+        items: ["FastAPI", "JAVA", "Spring Boot", "MySQL", "SQLAlchemy"],
+      },
+      {
+        titleKo: "모바일",
+        titleEn: "Mobile",
+        items: ["Android (Java)"],
+      },
+      {
+        titleKo: "인프라 & 협업",
+        titleEn: "Infra & Tools",
+        items: ["Docker", "Ubuntu", "Git"],
+      },
+    ],
+  },
+  {
+    value: "Experienced",
+    labelKo: "사용 경험",
+    labelEn: "Experienced",
+    categories: [
+      {
+        titleKo: "AI / 온디바이스 추론",
+        titleEn: "AI / On-Device",
+        items: ["LiteRT-LM", "OnnxRuntime", "OpenVINO"],
+      },
+      {
+        titleKo: "백엔드 & 메시징",
+        titleEn: "Backend & Messaging",
+        items: [
+          "Spring Security",
+          "Spring Cloud GateWay",
+          "Django",
+          "Kafka",
+          "Redis",
+          "Socket I/O",
+        ],
+      },
+      {
+        titleKo: "프론트엔드 & 모바일",
+        titleEn: "Frontend & Mobile",
+        items: [
+          "TypeScript",
+          "React.js",
+          "NextJS",
+          "Kotlin",
+          "Jetpack Compose",
+        ],
+      },
+      {
+        titleKo: "DB & 인프라",
+        titleEn: "Database & Infra",
+        items: ["MongoDB", "Nginx", "Jenkins"],
+      },
+    ],
+  },
+  {
+    value: "Document reference",
+    labelKo: "문서 참조시 가능",
+    labelEn: "Document reference",
+    wrapped: true,
+    categories: [
+      {
+        titleKo: "AI / 추론 최적화",
+        titleEn: "AI / Inference",
+        items: ["TensorRT"],
+      },
+      {
+        titleKo: "백엔드",
+        titleEn: "Backend",
+        items: ["Flask"],
+      },
+      {
+        titleKo: "프론트엔드 & 모바일",
+        titleEn: "Frontend & Mobile",
+        items: ["React Native", "Vue.js"],
+      },
+    ],
+  },
+  {
+    value: "ide",
+    labelKo: "개발환경",
+    labelEn: "IDE & Tools",
+    categories: [
+      {
+        titleKo: "IDE / 에디터",
+        titleEn: "IDE / Editor",
+        items: [
+          "Visual Studio Code",
+          "Antigravity",
+          "PyCharm",
+          "IntelliJ",
+          "Android Studio",
+        ],
+      },
+      {
+        titleKo: "DB / 원격 도구",
+        titleEn: "DB / Remote Tools",
+        items: ["MySQL WorkBench", "MobaXterm"],
+      },
+    ],
+  },
+  {
+    value: "ai-tool",
+    labelKo: "AI Tool",
+    labelEn: "AI Tool",
+    categories: [
+      {
+        titleKo: "AI 코딩 / 에이전트",
+        titleEn: "AI Coding & Agent",
+        items: ["Claude", "Codex", "Antigravity"],
+      },
+    ],
+  },
+];
 
 export default function SkillCard() {
   const [value, setValue] = useState("Available");
-  const panelContainerRef = useRef(null);
   const smallMode = useAppSelector((state) => state.page.smallMode);
   const languageType = useAppSelector((state) => state.language.type);
   const fontSize = smallMode ? 18 : 32;
 
-  const handleChange = (event: React.SyntheticEvent, newValue: string) => {
+  const handleChange = (_event: React.SyntheticEvent, newValue: string) => {
     setValue(newValue);
   };
+
   return (
     <div style={{ width: "100%", maxWidth: "100%", overflowX: "hidden" }}>
       <TabContext value={value}>
@@ -46,348 +187,64 @@ export default function SkillCard() {
                 : undefined
             }
           >
-            <Tab
-              label={languageType ? "사용 가능" : "Available"}
-              value={"Available"}
-            />
-            <Tab
-              label={languageType ? "사용 경험" : "Experienced"}
-              value={"Experienced"}
-            />
-            <Tab
-              label={languageType ? "문서 참조시 가능" : "Document reference"}
-              value={"Document reference"}
-              wrapped
-            />
-            <Tab label={languageType ? "개발환경" : "ide"} value={"ide"} />
+            {SKILL_TABS.map((tab) => (
+              <Tab
+                key={tab.value}
+                label={languageType ? tab.labelKo : tab.labelEn}
+                value={tab.value}
+                wrapped={tab.wrapped}
+              />
+            ))}
           </TabList>
 
           <div id="tabPanelContainer" style={{ flex: 1, minWidth: 0 }}>
-            <TabPanel
-              value="Available"
-              sx={
-                smallMode
-                  ? {
-                      p: "0.75rem 0.5rem 0.75rem 1rem",
-                      wordBreak: "keep-all",
-                      overflowWrap: "break-word",
-                    }
-                  : undefined
-              }
-            >
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
+            {SKILL_TABS.map((tab) => (
+              <TabPanel
+                key={tab.value}
+                value={tab.value}
+                sx={
+                  smallMode
+                    ? {
+                        p: "0.75rem 0.5rem 0.75rem 1rem",
+                        wordBreak: "keep-all",
+                        overflowWrap: "break-word",
+                      }
+                    : undefined
+                }
               >
-                <Grid container>
-                  <Grid item xs={12} sm={12} md={6} lg={6}>
-                    <Box>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Python
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ PyTorch
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ YOLO V11
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ ONNX / TFLite
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ LLM Agent / RAG
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Kotlin
-                      </Typography>
-                    </Box>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.4 }}
+                >
+                  <Grid container spacing={smallMode ? 2 : 3}>
+                    {tab.categories.map((category) => (
+                      <Grid item xs={12} sm={12} md={6} lg={6} key={category.titleEn}>
+                        <Box>
+                          <Typography
+                            fontWeight="bold"
+                            fontSize={smallMode ? fontSize * 0.75 : fontSize * 0.48}
+                            sx={{ opacity: 0.75 }}
+                          >
+                            {languageType ? category.titleKo : category.titleEn}
+                          </Typography>
+                          <Divider sx={{ my: 0.75 }} />
+                          {category.items.map((item) => (
+                            <Typography
+                              key={item}
+                              fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
+                            >
+                              ⦁ {item}
+                            </Typography>
+                          ))}
+                        </Box>
+                      </Grid>
+                    ))}
                   </Grid>
-                  <Grid item xs={12} sm={12} md={6} lg={6}>
-                    <Box>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ FastAPI
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Docker
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ MySQL
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ SQLAlchemy
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Ubuntu
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Git
-                      </Typography>
-                    </Box>
-                  </Grid>
-                </Grid>
-              </motion.div>
-            </TabPanel>
-            <TabPanel
-              value="Experienced"
-              sx={
-                smallMode
-                  ? {
-                      p: "0.75rem 0.5rem 0.75rem 1rem",
-                      wordBreak: "keep-all",
-                      overflowWrap: "break-word",
-                    }
-                  : undefined
-              }
-            >
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
-              >
-                <Grid container>
-                  <Grid item xs={12} sm={12} md={6} lg={6}>
-                    <Box>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ JAVA
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Spring Boot
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Spring Security
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Spring Cloud GateWay
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Django
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Kafka
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Redis
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Nginx
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Jenkins
-                      </Typography>
-                    </Box>
-                  </Grid>
-                  <Grid item xs={12} sm={12} md={6} lg={6}>
-                    <Box>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Jetpack Compose
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ LiteRT-LM
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ OnnxRuntime
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ OpenVINO
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ TypeScript
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ React.js
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ NextJS
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ MongoDB
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Socket I/O
-                      </Typography>
-                    </Box>
-                  </Grid>
-                </Grid>
-              </motion.div>
-            </TabPanel>
-            <TabPanel
-              value="Document reference"
-              sx={
-                smallMode
-                  ? {
-                      p: "0.75rem 0.5rem 0.75rem 1rem",
-                      wordBreak: "keep-all",
-                      overflowWrap: "break-word",
-                    }
-                  : undefined
-              }
-            >
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
-              >
-                <Grid container>
-                  <Grid item xs={12} sm={12} md={6} lg={6}>
-                    <Box>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ React Native
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ TensorRT
-                      </Typography>
-                    </Box>
-                  </Grid>
-                  <Grid item xs={12} sm={12} md={6} lg={6}>
-                    <Box>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Flask
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Vue.js
-                      </Typography>
-                    </Box>
-                  </Grid>
-                </Grid>
-              </motion.div>
-            </TabPanel>
-            <TabPanel
-              value="ide"
-              sx={
-                smallMode
-                  ? {
-                      p: "0.75rem 0.5rem 0.75rem 1rem",
-                      wordBreak: "keep-all",
-                      overflowWrap: "break-word",
-                    }
-                  : undefined
-              }
-            >
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
-              >
-                <Grid container>
-                  <Grid item xs={12} sm={12} md={6} lg={6}>
-                    <Box>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Visual Studio Code
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Android Studio
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ MySQL WorkBench
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ MobaXterm
-                      </Typography>
-                    </Box>
-                  </Grid>
-                  <Grid item xs={12} sm={12} md={6} lg={6}>
-                    <Box>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ IntelliJ
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ Antigravity
-                      </Typography>
-                      <Typography
-                        fontSize={smallMode ? fontSize * 0.8 : fontSize * 0.5}
-                      >
-                        ⦁ PyCharm
-                      </Typography>
-                    </Box>
-                  </Grid>
-                </Grid>
-              </motion.div>
-            </TabPanel>
+                </motion.div>
+              </TabPanel>
+            ))}
           </div>
         </Stack>
       </TabContext>

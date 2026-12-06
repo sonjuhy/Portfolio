@@ -72,43 +72,42 @@ const MainAside = ({ toggleDarkMode }: AsideProps) => {
             style={{ borderRadius: "25px", padding: "1rem" }}
           >
             <Stack
-              direction={!smallMode ? "column" : "row"}
-              alignItems={smallMode ? "center" : "stretch"}
+              direction="column"
+              alignItems="center"
               style={{
                 padding: "0.5rem",
-                textAlign: smallMode ? "left" : "center",
+                textAlign: "center",
               }}
             >
               <div
                 style={{
-                  backgroundColor: darkMode ? "#121212" : "#f4f5ff",
-                  margin: smallMode ? "0.5rem" : "1rem",
-                  borderRadius: "25px",
+                  margin: smallMode ? "0.5rem auto" : "1rem auto",
                   flexShrink: 0,
                 }}
               >
                 <img
+                  alt="Sonjuhy Icon"
                   src={
                     darkMode
                       ? `${prefix}/image/personal_white.png`
                       : `${prefix}/image/personal.png`
                   }
                   style={{
+                    display: "block",
                     maxWidth: "100%",
                     height: "auto",
-                    width: smallMode ? "100px" : "200px"
+                    width: smallMode ? "100px" : "200px",
                   }}
                 />
               </div>
 
-              <div style={{ padding: "0.5rem", minWidth: 0, flex: smallMode ? 1 : undefined }}>
+              <div style={{ padding: "0.5rem", minWidth: 0 }}>
                 {smallMode ? (
                   <div>
                     <Typography
                       variant="button"
                       display={"block"}
                       fontSize={fontSize * 1.3}
-                      style={{ marginLeft: "0.4rem" }}
                     >
                       Sonjuhy
                     </Typography>
@@ -116,7 +115,6 @@ const MainAside = ({ toggleDarkMode }: AsideProps) => {
                       variant="caption"
                       display={"block"}
                       fontSize={fontSize}
-                      style={{ marginLeft: "0.4rem" }}
                     >
                       Portfolio
                     </Typography>
